@@ -1,34 +1,42 @@
-> **Version and CI note (7 November 2026):** The later 6 November manuscript PDF is not yet established as line-by-line identical to `paper/main_methodological_2026.tex`. Workflow run 40310733288 **completed the calculations and numerical gates but failed on the final non-fast-forward Git push**. A proposed workflow fix and the verification boundaries are documented in [the evidence reconciliation note](docs/2026_manuscript_evidence_reconciliation.md). Do not characterize the entire run as a successful CI job.
+# When Knowledge-Tracing Rankings Depend on Available History
 
-# When Knowledge-Tracing Rankings Depend on Available History (2026)
+**[Read the preprint](https://arxiv.org/abs/2611.32489)** · [Check the reported numbers](docs/evidence-2026-12-18.md) · [Reproduction instructions](REPRODUCIBILITY.md) · [Manuscript versions](docs/2026_manuscript_evidence_reconciliation.md)
 
-**Current working paper:** *A Source-Correction and Matched-Information Audit on ASSISTments 2009–2015*, Devis Wawan Saputra (2026). This is a working manuscript for final author review, **not a peer-reviewed publication**. The repository also preserves the earlier ASSISTments 2009 benchmark documented below.
+Devis Wawan Saputra (2026). *[When Knowledge-Tracing Rankings Depend on Available History: A Source-Correction and Matched-Information Audit on ASSISTments 2009 and 2015](https://arxiv.org/abs/2611.32489)*. arXiv:2611.32489. Preprint. This manuscript has not been peer reviewed.
 
-## Current paper: question, evidence and replication
+## What changes when models see more history?
 
-The paper asks how model rankings change when the source version is corrected and models receive the same maximum number of prior learner events. In a 2009 source-provenance comparison, 817 of 4,148 shared learners had different normalized ordered skill-response sequences between the corrected official release and a pinned third-party mirror. This demonstrates non-equivalence; it does not identify every altered original event.
+I compared three predictors on the same 20,592 ASSISTments 2015 responses from 582 test learners. I limited the available history to one or up to twenty prior events. At twenty events the GRU overtook the count-based model. The order-aware logistic model still had the lowest Brier score. The choice of baseline changes the interpretation.
 
-A separate, nonoverlapping ASSISTments 2015 stage-3 cohort contained 4,000 sampled learners (2,800 train, 600 validation, 600 test). Of the test learners, 582 had evaluable post-first-response targets: **20,592 identical test responses** across all six model/window combinations. For 20 available prior events, Brier scores were **0.176674** (count-based logistic regression), **0.173885** (order-aware logistic regression), and **0.175140** (GRU). The GRU-minus-order-aware contrast was +0.001255, with learner-cluster bootstrap 95% interval [0.000075, 0.002426]. Lower Brier is better. Model rankings depend on comparator and history representation; this does not establish a pure architectural or causal effect.
+| Model | One event | Up to twenty |
+| --- | ---: | ---: |
+| Count-based logistic | 0.177882 | 0.176674 |
+| Order-aware logistic | 0.177882 | 0.173885 |
+| GRU | 0.180003 | 0.175140 |
 
-### Start here for this 2026 study
+Lower Brier scores indicate lower mean squared probability error. At twenty events the GRU score exceeded the order-aware score by 0.001255. The exploratory learner-level bootstrap 95% interval was 0.000075 to 0.002426. The models encode history differently, so the result cannot isolate an architectural effect.
 
-- [Full methodological manuscript (LaTeX)](paper/main_methodological_2026.tex)
-- [Frozen 2015 matched-history protocol](METHODOLOGICAL_2026_PROTOCOL.md)
-- [2015 matched-history experiment script](scripts/matched_history_budget_2026.py)
-- [Executed results (JSON)](results/matched_history_budget_2026.json)
-- [2009 corrected-source audit script](scripts/audit_corrected_2009.py) and [results](results/official_2009_mirror_parity_audit.json)
-- [Executed research summary](paper/METHODOLOGICAL_2026_EXECUTED_RESULTS.md)
-- [Figure-generation script](paper/generate_figures.py) and [document/numeric QA record](paper/METHODOLOGICAL_2026_FINAL_QA.json)
-- [Successful matched-history GitHub Actions run](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/40310733288)
+In a separate [2009 data audit](results/official_2009_mirror_parity_audit.json), 817 of 4,148 shared learners had different ordered skill-response sequences across the corrected release and a processed mirror. The two datasets serve different analyses.
 
-For the pinned computational environment, install `requirements-repro.txt` and `gdown>=5.2,<6`, then run from the repository root:
+- **2015 comparison** · [Protocol](METHODOLOGICAL_2026_PROTOCOL.md) · [Experiment](scripts/matched_history_budget_2026.py) · [Results](results/matched_history_budget_2026.json) · [Detailed tables](paper/METHODOLOGICAL_2026_EXECUTED_RESULTS.md)
+- **2009 audit** · [Audit script](scripts/audit_corrected_2009.py) · [Source comparison](results/official_2009_mirror_parity_audit.json)
+- **Draft history** · [Earlier LaTeX draft](paper/main_methodological_2026.tex) · [Figure script](paper/generate_figures.py) · [Historical QA](paper/METHODOLOGICAL_2026_FINAL_QA.json). The October source has not been reconciled line by line with the public preprint.
 
-```bash
-PYTHONPATH=src python scripts/audit_corrected_2009.py
-PYTHONPATH=src python scripts/matched_history_budget_2026.py
+## What the workflow verified
+
+| Run (UTC) | Outcome and scope |
+| --- | --- |
+| [26 October 2026 · 40310733288](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/40310733288) | **Failed.** Calculations, numerical checks and aggregate upload succeeded. The final archive push failed because the branch had advanced. |
+| [7 November 2026 · 42346221874](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/42346221874) | **Passed.** Execution, validation and artifact upload on the research branch at `d12d2e3`. |
+| [7 November 2026 · 42347235331](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/42347235331) | **Passed.** The same stages on the research branch at `daea85e`. |
+
+The November runs used `research/kt-methodological-2026-history-budget` and did not repeat the archive push. The [workflow](.github/workflows/matched-history-budget-2026.yml) retains aggregate evidence as an artifact. A passing job alone cannot establish that an artifact matches every figure or table in the paper.
+
+Run this read-only check from the repository root using standard Python 3 with assertions enabled. It reads the archived results without downloading learner records or training models.
+
+```sh
+python scripts/verify_2026_manuscript_evidence.py
 ```
-
-These scripts retrieve their declared public sources and write aggregate evidence; they are not claimed to have been independently rerun in this README update. Raw student-level datasets are not committed. Interpretation is limited to the evaluated historical cohorts, protocol, models, and source-processing choices.
 
 ---
 
@@ -173,7 +181,7 @@ Better held-out prediction does not by itself demonstrate better teaching, causa
 
 This repository therefore presents a controlled empirical benchmark, not a deployment claim and not a state-of-the-art leaderboard claim.
 
-## Professor review path
+## Review path for the earlier benchmark
 
 For a fast technical review:
 

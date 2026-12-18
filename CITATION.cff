@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
+message: "Cite this software with the revision used. For the associated preprint, cite Devis Wawan Saputra (2026), arXiv:2611.32489."
 title: "Knowledge Tracing Benchmark"
 type: software
 authors:
@@ -8,3 +8,13 @@ authors:
 repository-code: "https://github.com/devissaputra/knowledge_tracing_benchmark"
 license: MIT
 version: 0.2.0
+
+references:
+  - type: generic
+    title: "When Knowledge-Tracing Rankings Depend on Available History: A Source-Correction and Matched-Information Audit on ASSISTments 2009 and 2015"
+    authors:
+      - family-names: "Saputra"
+        given-names: "Devis Wawan"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.32489"
+    notes: "Preprint, arXiv:2611.32489"
