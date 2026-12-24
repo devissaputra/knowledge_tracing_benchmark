@@ -10,7 +10,10 @@ from stage4_evaluation_checks import aligned,validated,SEEDS,HORIZONS
 
 def evaluate(train,val,test,vocab,epochs):
     from stage4_evaluation_checks import paired_seed_brier
+    import time,platform
     primary=None
+    diagnostics={}
+    started=time.monotonic()
     results={}
     canonical=None
     for k in HORIZONS:
@@ -20,11 +23,15 @@ def evaluate(train,val,test,vocab,epochs):
             p,d=fit_logit(tf,ef,name)
             if d["warnings"]:raise RuntimeError("Logistic convergence warning")
             predictions[name]=validated(p)
-        params,_=select(train,val,k)
+            diagnostics[f"{k}:{name}"]=d
+        params,bd=select(train,val,k)
+        diagnostics[f"{k}:bkt"]={**bd,"parameters":list(params)}
         predictions["bkt"]=predict(test,k,params)
         for name in ("gru","dkt","sakt","akt_inspired"):
             for seed in SEEDS:
-                p,_=fit_candidate(train,val,test,k,vocab,seed,epochs=epochs,architecture=name)
+                start=time.monotonic()
+                p,d=fit_candidate(train,val,test,k,vocab,seed,epochs=epochs,architecture=name)
+                diagnostics[f"{k}:{name}:{seed}"]={**d,"seconds":time.monotonic()-start}
                 predictions[f"{name}:{seed}"]=p
         ref=predictions["ordered_logistic"]
         if k==20:primary=paired_seed_brier(ref,{s:predictions[f"gru:{s}"] for s in SEEDS})
@@ -34,7 +41,7 @@ def evaluate(train,val,test,vocab,epochs):
             aligned(ref,p)
             results[f"{k}:{name}"]=metrics(p)
     assert len(results)==125
-    return {"metrics":results,"primary":primary}
+    return {"metrics":results,"primary":primary,"diagnostics":diagnostics,"elapsed_seconds":time.monotonic()-started,"platform":platform.platform()}
 
 def main():
     import argparse,hashlib
