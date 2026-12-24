@@ -1,0 +1,71 @@
+name: Stage 4 primary reproducibility audit
+on:
+  push:
+    branches: [research/jedm-stage4]
+    paths: ['.github/workflows/stage4-primary-reproduction.yml']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4ac4696c109554c3666b02295c2ac6909a560132
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-repro.txt 'gdown>=5.2,<6'
+      - name: Reproduce primary contrast without retuning
+        env:
+          PYTHONPATH: src:scripts
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          from confirmatory_2015 import download_official_csv
+          from stage4_data_prepare import prepare
+          from matched_history_budget_2026 import frame,fit_logit
+          from stage4_neural_train import fit_candidate
+          from stage4_evaluation_checks import aligned,validated,SEEDS,paired_seed_brier
+          protocol=Path("STAGE4_PROTOCOL_FROZEN.md")
+          assert "author approved 2026-12-24" in protocol.read_text()
+          assert "yes, I approve" in Path("docs/stage4_author_protocol_approval.md").read_text()
+          p=Path("data/cache/assistments_2015_official.csv")
+          p.parent.mkdir(parents=True,exist_ok=True)
+          download_official_csv(p)
+          train,val,test,vocab,evidence=prepare(p)
+          ref,d=fit_logit(frame(train,20),frame(test,20),"ordered_logistic")
+          assert not d["warnings"]
+          ref=validated(ref)
+          candidates={}
+          for seed in SEEDS:
+              candidates[seed],_=fit_candidate(train,val,test,20,vocab,seed,epochs=12,architecture="gru")
+          primary=paired_seed_brier(ref,candidates)
+          base=(ref.p.to_numpy()-ref.y.to_numpy())**2
+          losses=[]
+          for seed in SEEDS:
+              a,b=aligned(ref,candidates[seed])
+              losses.append((b.p.to_numpy()-a.y.to_numpy())**2)
+          delta=np.mean(losses,axis=0)-base
+          groups=pd.DataFrame({"learner":ref.learner,"delta":delta}).groupby("learner").delta.agg(["sum","count"])
+          sums=groups["sum"].to_numpy()
+          counts=groups["count"].to_numpy()
+          rng=np.random.default_rng(20261224)
+          idx=rng.integers(0,len(groups),size=(5000,len(groups)))
+          draws=sums[idx].sum(axis=1)/counts[idx].sum(axis=1)
+          interval=np.quantile(draws,[.025,.975])
+          np.testing.assert_allclose(interval,primary["bootstrap_95_interval"],rtol=0,atol=1e-12)
+          out=Path("results/primary_reproduction")
+          out.mkdir(parents=True,exist_ok=True)
+          groups.reset_index(drop=True).to_csv(out/"anonymous_cluster_losses.csv",index=False,float_format="%.17g")
+          (out/"audit.json").write_text(json.dumps({"primary":primary,"independent_vectorized_interval":interval.tolist(),"protocol_sha256":hashlib.sha256(protocol.read_bytes()).hexdigest(),"source_commit":"4ac4696c109554c3666b02295c2ac6909a560132","cohort_pre_execution":evidence,"primary_holdout_evaluated":True},indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage4-primary-reproduction
+          path: results/primary_reproduction/
+          if-no-files-found: error
