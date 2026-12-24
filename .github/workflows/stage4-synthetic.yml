@@ -1,0 +1,30 @@
+name: Stage 4 synthetic checks
+on:
+  push:
+    branches: [research/jedm-stage4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing research dependencies
+        run: python -m pip install -r requirements-repro.txt
+      - name: Record environment
+        run: python -m pip freeze
+      - name: Compile new modules
+        run: python -m compileall scripts/stage4_cohort_audit.py scripts/stage4_evaluation_checks.py scripts/stage4_gru.py scripts/stage4_core_pipeline.py
+      - name: Synthetic checks
+        env:
+          PYTHONPATH: src:scripts
+        run: |
+          python scripts/stage4_cohort_audit.py --smoke
+          python scripts/stage4_evaluation_checks.py
+          python scripts/stage4_gru.py
+          python scripts/stage4_core_pipeline.py
