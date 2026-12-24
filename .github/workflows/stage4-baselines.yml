@@ -1,0 +1,20 @@
+name: Stage 4 baseline checks
+on:
+  push:
+    branches: [research/jedm-stage4]
+    paths: ['scripts/stage4_priors.py','scripts/stage4_bkt.py','.github/workflows/stage4-baselines.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-repro.txt
+      - run: python scripts/stage4_priors.py
+      - run: python scripts/stage4_bkt.py
