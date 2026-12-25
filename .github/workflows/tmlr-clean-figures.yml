@@ -1,8 +1,8 @@
-name: TMLR clean figure dependencies
+name: TMLR clean figure reproduction
 on:
   push:
     branches: [research/jedm-stage4]
-    paths: ['.github/workflows/tmlr-clean-figures.yml']
+    paths: ['.github/workflows/tmlr-clean-figures.yml', 'reproducibility/tmlr/figure-evidence.zip.b64']
 permissions:
   contents: read
 jobs:
@@ -13,15 +13,50 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: |
+      - name: Verify and unpack frozen aggregate inputs
+        run: |
+          mkdir evidence
+          base64 -d reproducibility/tmlr/figure-evidence.zip.b64 > evidence.zip
+          echo '53b1c619d11d08b20f7efd2141ed67279c2164cda926bbf9f23edb9d331ea00e  evidence.zip' | sha256sum -c -
+          unzip -q evidence.zip -d evidence
+          cmp evidence/stage3_aggregate.json reproducibility/tmlr/stage3_aggregate.json
+          cd evidence
+          echo '5d32c1cf3ca459e258981469297d3a972babe724857735071a550d63485e1d37  plotted_values.csv' | sha256sum -c -
+      - name: Install fresh isolated environment
+        run: |
           python -m venv /tmp/figure-env
-          /tmp/figure-env/bin/pip install matplotlib==3.10.8 numpy==2.3.5 pillow==12.3.0 contourpy==1.3.3 cycler==0.12.1 fonttools==4.63.0 kiwisolver==1.5.0 packaging==25.0 pyparsing==3.3.2 python-dateutil==2.9.0.post0 six==1.17.0
+          /tmp/figure-env/bin/pip install -r evidence/requirements-figures.txt
           /tmp/figure-env/bin/pip check
-          /tmp/figure-env/bin/python -I -c "import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as p; p.plot([1,2]); p.savefig('smoke.png')"
-          /tmp/figure-env/bin/pip freeze > figure-lock.txt
+          /tmp/figure-env/bin/python --version > evidence/python-version.txt
+          /tmp/figure-env/bin/pip freeze > evidence/figure-lock.txt
+      - name: Regenerate all five figures and verify reference values
+        run: |
+          cd evidence
+          /tmp/figure-env/bin/python -I regenerate_figures.py
+          cmp plotted_values.csv SI04_figures/plotted_values.csv
+          /tmp/figure-env/bin/python -I - <<'PY'
+          import csv
+          from pathlib import Path
+          from PIL import Image
+          names = {'kt_brier.png','kt_auc.png','robust_comparison.png','history_budget_brier.png','stage4_brier.png'}
+          out = Path('SI04_figures')
+          assert {p.name for p in out.glob('*.png')} == names
+          rows = list(csv.DictReader((out/'plotted_values.csv').open()))
+          assert len(rows) == 73
+          for name in sorted(names):
+              with Image.open(out/name) as im:
+                  assert im.width >= 1000 and im.height >= 500
+                  im.verify()
+          print('PASS: five decodable PNGs; 73 exact numeric CSV rows')
+          Path('verification.txt').write_text('PASS: five decodable PNGs; 73 exact numeric CSV rows\n')
+          PY
+          sha256sum SI04_figures/* > regenerated-sha256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: clean-figure-dependencies
+          name: clean-figure-reproduction
           path: |
-            smoke.png
-            figure-lock.txt
+            evidence/SI04_figures/
+            evidence/figure-lock.txt
+            evidence/python-version.txt
+            evidence/verification.txt
+            evidence/regenerated-sha256.txt
