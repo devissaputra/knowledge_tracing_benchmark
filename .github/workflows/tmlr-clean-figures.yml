@@ -1,0 +1,27 @@
+name: TMLR clean figure dependencies
+on:
+  push:
+    branches: [research/jedm-stage4]
+    paths: ['.github/workflows/tmlr-clean-figures.yml']
+permissions:
+  contents: read
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m venv /tmp/figure-env
+          /tmp/figure-env/bin/pip install matplotlib==3.10.8 numpy==2.3.5 pillow==12.3.0 contourpy==1.3.3 cycler==0.12.1 fonttools==4.63.0 kiwisolver==1.5.0 packaging==25.0 pyparsing==3.3.2 python-dateutil==2.9.0.post0 six==1.17.0
+          /tmp/figure-env/bin/pip check
+          /tmp/figure-env/bin/python -I -c "import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as p; p.plot([1,2]); p.savefig('smoke.png')"
+          /tmp/figure-env/bin/pip freeze > figure-lock.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clean-figure-dependencies
+          path: |
+            smoke.png
+            figure-lock.txt
