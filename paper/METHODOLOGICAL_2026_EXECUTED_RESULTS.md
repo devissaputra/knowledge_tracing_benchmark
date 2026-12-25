@@ -9,7 +9,7 @@ The official 2015 source SHA-256 was verified; stage 3 excluded the full 5,000-l
 | Previous history K | Model | Brier (lower) | ROC-AUC (higher) | Log loss | ECE-10 |
 |---|---|---:|---:|---:|---:|
 | 1 | Count-based PFA+ | 0.177882 | 0.684440 | 0.534589 | 0.009320 |
-| 1 | Order-aware logistic | **0.177882** | 0.684436 | 0.534589 | 0.009321 |
+| 1 | Order-aware logistic | **0.177882** | 0.684440 | 0.534589 | 0.009010 |
 | 1 | GRU | 0.180003 | 0.670909 | 0.540658 | 0.005781 |
 | 20 | Count-based PFA+ | 0.176674 | 0.691058 | 0.531590 | 0.006126 |
 | 20 | Order-aware logistic | **0.173885** | 0.705044 | 0.524095 | 0.007251 |
