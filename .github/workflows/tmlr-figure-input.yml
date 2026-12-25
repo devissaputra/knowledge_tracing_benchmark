@@ -1,0 +1,27 @@
+name: TMLR exact figure input
+on:
+  push:
+    branches: [research/jedm-stage4]
+    paths: ['.github/workflows/tmlr-figure-input.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          f=reproducibility/tmlr/stage3_aggregate.json
+          test "$(git hash-object "$f")" = 646eddea9fb43f7da3b1c8d60e2f724802354aa0
+          python - <<'PY'
+          import json
+          j=json.load(open('reproducibility/tmlr/stage3_aggregate.json'))
+          for k in ['1','20']:
+              for m in ['window_count','ordered_logistic','window_gru']:
+                  print(k,m,j['comparisons'][k]['models'][m]['brier'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-stage3-aggregate
+          path: reproducibility/tmlr/stage3_aggregate.json
