@@ -1,0 +1,291 @@
+{
+  "status": "passed_all_computational_gates",
+  "source": {
+    "source_sha256": "75e1f46131d5897a388c82411bc3032279899cb1f1e66a9043354d41234407a0",
+    "eligible_learners": 19840,
+    "stage1_excluded": 5000,
+    "stage2_excluded": 5000,
+    "eligible_unused_pool": 9840,
+    "stage3_learners": 4000,
+    "stage3_interactions": 138129,
+    "learner_set_sha256": "0d9bef7d4d9d9ce4064eb63a04e7bba488ae72cd919bd7730bccd9bdecbb19f1",
+    "cohort_overlap_previous": 0,
+    "invalid_source_rows_excluded": 24830
+  },
+  "design": {
+    "predeclared_protocol": "METHODOLOGICAL_2026_PROTOCOL.md",
+    "stage3_sampling_seed": 20261026,
+    "learner_partition_seed": 20261026,
+    "train_learners": 2800,
+    "validation_learners": 600,
+    "test_learners": 600,
+    "history_budgets": [
+      1,
+      20
+    ],
+    "model_types": [
+      "window_count",
+      "ordered_logistic",
+      "window_gru"
+    ],
+    "GRU_seed": 42,
+    "bootstrap_replicates": 2000,
+    "same_targets": "Every model at every K predicts responses t >= 1 for identical 600 test learners.",
+    "selection": "Fixed before new cohort test; prior research decisions were informed by other 2009/2015 data.",
+    "inference": "Descriptive exploratory bootstrap contrasts, not multiplicity-corrected confirmatory tests."
+  },
+  "comparisons": {
+    "1": {
+      "models": {
+        "window_count": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.17788198622608897,
+          "log_loss": 0.5345889097964578,
+          "average_precision": 0.8482492230416429,
+          "ece_10": 0.009320451540831642,
+          "roc_auc": 0.6844395899296832
+        },
+        "ordered_logistic": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.1778819759712638,
+          "log_loss": 0.5345889478069445,
+          "average_precision": 0.8482498293981345,
+          "ece_10": 0.00901020356514778,
+          "roc_auc": 0.6844403441602935
+        },
+        "window_gru": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.18000310876583983,
+          "log_loss": 0.5406576922106303,
+          "average_precision": 0.8380270037795818,
+          "ece_10": 0.005780781394199233,
+          "roc_auc": 0.6709091428868602
+        }
+      },
+      "paired_GRU_minus": {
+        "window_count": {
+          "difference_candidate_minus_reference": 0.0021211225397508473,
+          "bootstrap_95_interval": [
+            0.0011984117387690849,
+            0.0030133516651532233
+          ],
+          "resampling_unit": "learner",
+          "estimand_unit": "interaction",
+          "n_learners": 582,
+          "n_interactions": 20592,
+          "n_bootstrap": 2000
+        },
+        "ordered_logistic": {
+          "difference_candidate_minus_reference": 0.0021211327945760403,
+          "bootstrap_95_interval": [
+            0.0011983111953911593,
+            0.00301343052183083
+          ],
+          "resampling_unit": "learner",
+          "estimand_unit": "interaction",
+          "n_learners": 582,
+          "n_interactions": 20592,
+          "n_bootstrap": 2000
+        }
+      },
+      "diagnostics": {
+        "window_count": {
+          "iterations": 293,
+          "warnings": []
+        },
+        "ordered_logistic": {
+          "iterations": 405,
+          "warnings": []
+        },
+        "window_gru": {
+          "best_epoch": 6,
+          "epochs_completed": 9,
+          "history": [
+            {
+              "epoch": 1,
+              "train_bce": 0.5700001581768676,
+              "validation_bce": 0.5546365735704056
+            },
+            {
+              "epoch": 2,
+              "train_bce": 0.5496423452632586,
+              "validation_bce": 0.5503481281200234
+            },
+            {
+              "epoch": 3,
+              "train_bce": 0.5454335748910715,
+              "validation_bce": 0.547162387495068
+            },
+            {
+              "epoch": 4,
+              "train_bce": 0.5431627398730218,
+              "validation_bce": 0.547476077152682
+            },
+            {
+              "epoch": 5,
+              "train_bce": 0.5419399414966809,
+              "validation_bce": 0.5466526810471217
+            },
+            {
+              "epoch": 6,
+              "train_bce": 0.5412652808863045,
+              "validation_bce": 0.5449585088872168
+            },
+            {
+              "epoch": 7,
+              "train_bce": 0.5408221123226856,
+              "validation_bce": 0.5450970626447612
+            },
+            {
+              "epoch": 8,
+              "train_bce": 0.5403140304334243,
+              "validation_bce": 0.5456032755835954
+            },
+            {
+              "epoch": 9,
+              "train_bce": 0.5400628736655948,
+              "validation_bce": 0.5456161297604728
+            }
+          ],
+          "train_targets": 93426,
+          "validation_targets": 20111,
+          "test_targets": 20592
+        }
+      },
+      "elapsed_seconds": 20.36
+    },
+    "20": {
+      "models": {
+        "window_count": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.17667353599870755,
+          "log_loss": 0.5315903298965198,
+          "average_precision": 0.8522444092841199,
+          "ece_10": 0.00612611996639842,
+          "roc_auc": 0.6910582007524667
+        },
+        "ordered_logistic": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.1738853534054858,
+          "log_loss": 0.5240946501852647,
+          "average_precision": 0.8610187487737881,
+          "ece_10": 0.0072511768674283295,
+          "roc_auc": 0.7050441118463171
+        },
+        "window_gru": {
+          "n": 20592,
+          "positive_rate": 0.7369366744366744,
+          "brier": 0.17514020581033868,
+          "log_loss": 0.527152674433434,
+          "average_precision": 0.8589844592008073,
+          "ece_10": 0.011658005695717708,
+          "roc_auc": 0.6993609537854317
+        }
+      },
+      "paired_GRU_minus": {
+        "window_count": {
+          "difference_candidate_minus_reference": -0.0015333301883688859,
+          "bootstrap_95_interval": [
+            -0.0027605648239870154,
+            -0.0002792945143307469
+          ],
+          "resampling_unit": "learner",
+          "estimand_unit": "interaction",
+          "n_learners": 582,
+          "n_interactions": 20592,
+          "n_bootstrap": 2000
+        },
+        "ordered_logistic": {
+          "difference_candidate_minus_reference": 0.0012548524048528783,
+          "bootstrap_95_interval": [
+            7.534992026458757e-05,
+            0.0024259490065284585
+          ],
+          "resampling_unit": "learner",
+          "estimand_unit": "interaction",
+          "n_learners": 582,
+          "n_interactions": 20592,
+          "n_bootstrap": 2000
+        }
+      },
+      "diagnostics": {
+        "window_count": {
+          "iterations": 309,
+          "warnings": []
+        },
+        "ordered_logistic": {
+          "iterations": 353,
+          "warnings": []
+        },
+        "window_gru": {
+          "best_epoch": 6,
+          "epochs_completed": 9,
+          "history": [
+            {
+              "epoch": 1,
+              "train_bce": 0.5622161607446488,
+              "validation_bce": 0.5460942477502055
+            },
+            {
+              "epoch": 2,
+              "train_bce": 0.536003400421458,
+              "validation_bce": 0.5368350825958941
+            },
+            {
+              "epoch": 3,
+              "train_bce": 0.5258215120835353,
+              "validation_bce": 0.5301942911593113
+            },
+            {
+              "epoch": 4,
+              "train_bce": 0.5190114409156998,
+              "validation_bce": 0.5288743169830165
+            },
+            {
+              "epoch": 5,
+              "train_bce": 0.5149992863454589,
+              "validation_bce": 0.5286781249708553
+            },
+            {
+              "epoch": 6,
+              "train_bce": 0.5117375195438538,
+              "validation_bce": 0.5277301270373391
+            },
+            {
+              "epoch": 7,
+              "train_bce": 0.5087343529247965,
+              "validation_bce": 0.5304507150476229
+            },
+            {
+              "epoch": 8,
+              "train_bce": 0.5056064735710554,
+              "validation_bce": 0.5304346914720774
+            },
+            {
+              "epoch": 9,
+              "train_bce": 0.5025589430878046,
+              "validation_bce": 0.5334981984356196
+            }
+          ],
+          "train_targets": 93426,
+          "validation_targets": 20111,
+          "test_targets": 20592
+        }
+      },
+      "elapsed_seconds": 50.55
+    }
+  },
+  "within_model_brier_k20_minus_k1": {
+    "window_count": -0.001208450227381419,
+    "ordered_logistic": -0.003996622565777985,
+    "window_gru": -0.004862902955501153
+  },
+  "gru_minus_ordered_gap_k20_minus_k1": -0.000866280389723162,
+  "diagnostic_failures": [],
+  "interpretation": "Same target set and same last-K learner response information; representations/capacities still unequal. Single stage-3 sample after prior research; no familywise or causal claim."
+}
