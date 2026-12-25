@@ -1,0 +1,27 @@
+name: Clean reproducibility dependency check
+on:
+  push:
+    branches: [research/jedm-stage4]
+    paths: ['.github/workflows/tmlr-repro-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4ac4696c109554c3666b02295c2ac6909a560132
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-repro.txt 'gdown>=5.2,<6'
+          .venv/bin/python -m pip check
+          .venv/bin/python -m pip freeze > environment-lock.txt
+          .venv/bin/python -c "import numpy,pandas,pyarrow,matplotlib,sklearn,torch,huggingface_hub; print('Imports passed')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: environment-lock
+          path: environment-lock.txt
