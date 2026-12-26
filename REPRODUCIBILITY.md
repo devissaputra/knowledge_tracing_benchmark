@@ -88,3 +88,7 @@ The exact historical GitHub Actions environment remains the strongest reproducti
 ## Environment replay audit (26 December 2026)
 
 [Successful GitHub Actions run](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/51915170609) at revision `10fa93bd5be43c7fb2ac9fd6acc980eebfb2daa4` resolved dependencies in a fresh Python 3.11 environment, replayed the resolved package list in a second environment, checked package consistency, ran tests and checked archived numerical evidence. [Audit artifact](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/51915170609/artifacts/17899216666) contains the resolved package list and runtime metadata; GitHub reports expiry on 26 March 2027. Download and retain it for longer-term reuse. This is a platform-specific package-version snapshot, not a hash-locked cross-platform environment or a fresh raw-data experiment.
+
+## Fresh raw-data reproduction (26 December 2026)
+
+[Read-only reproduction run 51918554536](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/51918554536) completed successfully at revision `136256c73b73e17e09ca53801ae916c5d02c3bff`. The workflow reran the corrected 2009 source audit and 2015 matched-history experiment and passed the archived-evidence verifier before and after recomputation. Aggregate outputs were uploaded separately without overwriting canonical results. This is automated reproduction, not independent third-party validation or exhaustive manuscript reconciliation.
