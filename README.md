@@ -4,6 +4,19 @@
 
 Devis Wawan Saputra (2026). *[When Knowledge-Tracing Rankings Depend on Available History: A Source-Correction and Matched-Information Audit on ASSISTments 2009 and 2015](https://arxiv.org/abs/2611.32489)*. arXiv:2611.32489. Preprint. This manuscript has not been peer reviewed.
 
+## Quick technical review
+
+| Review task | Entry point |
+| --- | --- |
+| Understand the data and provenance | [DATA.md](DATA.md) |
+| Inspect the reported values and checksums | [Archived evidence](docs/evidence-2026-12-18.md) |
+| Recompute or check stored results | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+| Inspect automated tests | [tests/](tests/) |
+| Cite the software | [CITATION.cff](CITATION.cff) |
+| Review software reuse terms | [MIT license](LICENSE) |
+
+The reproduction requirements pin direct dependencies, not the complete transitive or system environment. Cite the exact Git revision used. The software license does not replace upstream dataset access and reuse terms.
+
 ## What changes when models see more history?
 
 I compared three predictors on the same 20,592 ASSISTments 2015 responses from 582 test learners. I limited the available history to one or up to twenty prior events. At twenty events the GRU overtook the count-based model. The order-aware logistic model still had the lowest Brier score. The choice of baseline changes the interpretation.
