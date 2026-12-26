@@ -84,3 +84,7 @@ These files are generated from the same runner. Numerical claims in the manuscri
 The dataset bytes are pinned by upstream Git revision and recorded SHA-256. Exact floating-point results can still vary with operating system, CPU/GPU implementation, BLAS libraries, and transitive dependencies. The generated metrics therefore record key runtime package versions, and `requirements-repro.txt` records the successful top-level package set.
 
 The exact historical GitHub Actions environment remains the strongest reproduction reference because a Python lock file cannot fully freeze system libraries or hardware behavior.
+
+## Environment replay audit (26 December 2026)
+
+[Successful GitHub Actions run](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/51915170609) at revision `10fa93bd5be43c7fb2ac9fd6acc980eebfb2daa4` resolved dependencies in a fresh Python 3.11 environment, replayed the resolved package list in a second environment, checked package consistency, ran tests and checked archived numerical evidence. [Audit artifact](https://github.com/devissaputra/knowledge_tracing_benchmark/actions/runs/51915170609/artifacts/17899216666) contains the resolved package list and runtime metadata; GitHub reports expiry on 26 March 2027. Download and retain it for longer-term reuse. This is a platform-specific package-version snapshot, not a hash-locked cross-platform environment or a fresh raw-data experiment.
