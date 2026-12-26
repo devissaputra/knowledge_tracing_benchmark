@@ -1,0 +1,43 @@
+name: Read-only raw data reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/raw-data-reproduction.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install -r requirements-repro.txt 'gdown>=5.2,<6'
+          python -m pip check
+          mkdir -p reproduction-audit
+          python -m pip freeze > reproduction-audit/environment.txt
+          git rev-parse HEAD > reproduction-audit/revision.txt
+      - name: Verify archived evidence before recomputation
+        run: python scripts/verify_2026_manuscript_evidence.py
+      - name: Recompute from source
+        run: |
+          PYTHONPATH=src python scripts/audit_corrected_2009.py
+          PYTHONPATH=src python scripts/matched_history_budget_2026.py
+      - name: Check recomputed evidence
+        run: python scripts/verify_2026_manuscript_evidence.py
+      - name: Preserve aggregate outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-data-reproduction
+          path: |
+            reproduction-audit/
+            results/official_2009_mirror_parity_audit.json
+            results/matched_history_budget_2026.json
+          if-no-files-found: warn
