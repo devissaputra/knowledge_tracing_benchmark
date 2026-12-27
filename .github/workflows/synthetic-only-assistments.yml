@@ -1,0 +1,42 @@
+name: Synthetic-only neural runtime verification
+on:
+  push:
+    branches: [verification/synthetic-only-2026-12-27]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out isolated synthetic test code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out frozen public research source
+        uses: actions/checkout@v4
+        with:
+          ref: 57b7af53c7e0b7e0016f6ba9e36435db527b252e
+          path: frozen-public-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install recorded top-level research dependency pins
+        run: |
+          python -m pip install -r frozen-public-source/requirements-repro.txt
+          python -m pip check
+      - name: Run synthetic tests only, disable outbound data access
+        env:
+          HF_HUB_OFFLINE: '1'
+          CUDA_VISIBLE_DEVICES: ''
+          PYTHONPATH: tests
+        run: python tests/run_synthetic.py frozen-public-source
+      - name: Archive synthetic-only aggregate status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-only-runtime-status
+          path: synthetic-verification-status.json
+          if-no-files-found: ignore

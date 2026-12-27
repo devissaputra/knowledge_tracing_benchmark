@@ -1,0 +1,22 @@
+{
+  "scripts/matched_history_budget_2026.py": "4dce72e6698589d5395221fb8a22b966aa22595f6203d95d255ab72dd537bcd3",
+  "scripts/stage4_neural_train.py": "54690359b57b89be6fdf949c192e21d6bf6cdee4b57328a37aefde008091bd56",
+  "scripts/stage4_prefix_audit.py": "1fedc49d66b979eee63ec34b2eb3ad88abc5fdcef28a4516c87539f2d43d2b8e",
+  "scripts/stage4_all_models.py": "c0b1ae726f24b590cccad7cf145e6dd28c07a83b970cb6dbc650d1b9f61811cc",
+  "scripts/stage4_core_pipeline.py": "d5d73dc00f2233698d669bebd876a5d37a8ec0a37e24ab340279f9e3fdee5fa3",
+  "scripts/stage4_cohort_audit.py": "d45f45817f64caffbfd58c875c10f899cee7961747bc817004514c6c05debec2",
+  "scripts/stage4_data_prepare.py": "84c048dfe0e0506eff3ed5ac148e67267eff0c99d1c1b53214dda8ae17781093",
+  "scripts/stage4_evaluation_checks.py": "b3df7e5b93ac16a648bc4cf0a9a345dac6de6b121fc3a233957158cc745d7863",
+  "scripts/stage4_metrics.py": "1362d5da8d74a4cae4f88028929b83186052f1cf9e2253206c6717ec15f9bdda",
+  "scripts/stage4_priors.py": "10e75d0349f2024d18ada9789ca3c1b32070a7e30b1cc3e945c7b77bb0f0e1a4",
+  "scripts/stage4_bkt.py": "ac288d27abbe8b49010c5606061402c986e705b3cb5d06ab032b4c5cfbdf27c0",
+  "scripts/stage4_gru.py": "7ea2f80fe0a0510314ad19b959b2abc93cbe7d38f55fcf5b4e537b685103878a",
+  "scripts/stage4_neural_adapter.py": "c48bd4518e4086339fd65e463a61c8b5fe3211980c96d7774402926b84997ac3",
+  "scripts/stage4_dkt.py": "a2932a01db5939208b667219a9370d3cfc0352cbece9dc65d62733a320072cee",
+  "scripts/stage4_akt.py": "8e0afc8e41ae9aac0bbea7cc5f0ea5f2e46191930a34d90873dd8c75e6f6ca8c",
+  "scripts/stage4_sakt.py": "4894e62c35a1f4d91a3afcc487cc165d5427e8388bc92eb519ad7e2035299f6b",
+  "requirements-repro.txt": "cfb3d6c9d0da54cb47d1db65a80a0e162cf5dd57fef98703b928446a699c2fd4",
+  "src/run_experiment.py": "412bb8de7f2ea88e13e79899f73ca009d43b564b07e97605fce30215eafb9679",
+  "scripts/robustness_extension.py": "8cfd07da3b8e4eebe37c0f2d97b02a08ecc57a31a7ad8dc0c3e081c6ce8215ed",
+  "src/knowledge_tracing_benchmark/core.py": "ecfd5fbfcab9ad3d4a6e8cdee59d610e324bbf073e1b565d563bd77ccce8cee4"
+}
